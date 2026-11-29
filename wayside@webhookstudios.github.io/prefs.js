@@ -3,6 +3,8 @@ import Gio from 'gi://Gio';
 
 import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 import {applyToWindow as applySedge} from './sedge/sedge.js';
+import {themeGroup, themeWindow} from './sedge/theme-picker.js';
+import {GSettingsStore} from './sedge/themes.js';
 
 function switchRow(settings, key, title, subtitle) {
     const row = new Adw.SwitchRow({title, subtitle});
@@ -15,8 +17,17 @@ export default class WaysidePreferences extends ExtensionPreferences {
         applySedge(window, `${this.path}/sedge`);
         window.set_title('Wayside');
         const settings = this.getSettings();
+        const store = new GSettingsStore(settings);
+        themeWindow(window, store, 'wayside');
+        window.connect('close-request', () => {
+            store.destroy();
+            return false;
+        });
         const page = new Adw.PreferencesPage();
         window.add(page);
+
+        // Theme, light or dark, and accent for this window.
+        page.add(themeGroup(store));
 
         const where = new Adw.PreferencesGroup({
             title: 'Where the option appears',

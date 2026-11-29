@@ -71,6 +71,7 @@ gnome-extensions prefs wayside@webhookstudios.github.io
 
 | Setting | Default | What it does |
 |---|---|---|
+| Appearance | Sedge, System | The color theme for the settings window, light or dark (for the Sedge theme) and an accent color |
 | Dock | On | Show the option in the dock's right-click menu |
 | App grid and Activities | On | Show the option in those right-click menus |
 | Show a message | On | A short note after a shortcut is made |
@@ -103,6 +104,8 @@ glib-compile-schemas wayside@webhookstudios.github.io/schemas
 ```
 
 A Wayland session cannot reload extension code, so each change needs a logout. Build the release files into `dist/` with `./pack.sh` (extension zip) and `./build-deb.sh` (deb package, needs only `dpkg-deb`).
+
+`test/themes.sh` opens Settings in a headless nested GNOME Shell (throwaway HOME, private dconf and session bus) and checks that the window follows Sedge, Ember, Sky, Sedge set to Dark and an accent color.
 
 ## License
 
